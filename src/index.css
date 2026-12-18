@@ -1,0 +1,103 @@
+/* =========================================================
+   Календар-відлік — КАРКАС стилів (сірий, нейтральний).
+   Тут лише те, без чого календар не працюватиме.
+   Вигляд — твій: ти оформиш його в кроці 6.
+   ========================================================= */
+ 
+/* 1. ЗМІННІ. У кроці 6 заміни значення кольорами своєї палітри.
+      В інших місцях файла кольори бери ЛИШЕ через var(--…). */
+:root {
+  --bg: #f3f4f6;
+  --surface: #e5e7eb;
+  --text: #111827;
+  --line: #9ca3af;
+  --radius: 12px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+ 
+* {
+  box-sizing: border-box;
+}
+ 
+/* 2. СТОРІНКА */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+ 
+.app {
+  width: min(94vw, 640px);
+  padding: 28px 0 40px;
+}
+ 
+.app-title {
+  margin: 0 0 12px;
+}
+ 
+.stats {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+ 
+/* 3. СІТКА ВІКОНЕЦЬ: 4 у рядку */
+.calendar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+ 
+/* 4. ВІКОНЦЕ */
+.door {
+  min-height: 120px;
+  padding: 10px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+ 
+.door-label {
+  font-weight: 700;
+}
+ 
+/* Вміст схований, доки віконце не відкрите (клас opened) */
+.door-inside {
+  display: none;
+}
+ 
+.door.opened .door-label {
+  display: none;
+}
+ 
+.door.opened .door-inside {
+  display: block;
+}
+ 
+.door-emoji {
+  font-size: 28px;
+}
+ 
+.door-text {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+ 
+/* 5. ЗАБЛОКОВАНЕ ВІКОНЦЕ (майбутній день, клас locked) */
+.door.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
